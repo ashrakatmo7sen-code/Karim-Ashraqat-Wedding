@@ -91,6 +91,17 @@
       );
     }
 
+    #introScreen {
+      display: flex;
+      transition: opacity 0.35s ease;
+    }
+
+    #introScreen.is-closed {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
@@ -115,12 +126,12 @@
 <body class="ivory-paper min-h-screen flex flex-col selection:bg-champagne-300/40 selection:text-burgundy-700">
 
   <!-- Audio Element for the Full Song -->
-  <audio id="weddingSong" loop preload="auto"></audio>
+  <audio id="weddingSong" src="./song.mp3" loop preload="auto"></audio>
 
   <!-- Welcome Cover Screen -->
   <div
     id="introScreen"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 ivory-paper transition-opacity duration-500"
+    class="fixed inset-0 z-50 items-center justify-center p-4 ivory-paper"
   >
     <div class="w-full max-w-lg bg-ivory-50 rounded-3xl shadow-card border border-champagne-400/50 p-7 sm:p-11 text-center">
       <p class="text-[11px] uppercase tracking-[0.3em] text-champagne-600 font-semibold mb-4">
@@ -143,6 +154,7 @@
       <button
         id="openInvitationBtn"
         type="button"
+        onclick="window.openWeddingInvitation && window.openWeddingInvitation()"
         class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-burgundy-600 hover:bg-burgundy-700 text-ivory-50 text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold shadow-sm transition cursor-pointer"
       >
         Open Invitation
@@ -346,4 +358,259 @@
                 </label>
                 <select
                   id="guestCount"
-                  class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-champagne-300/85 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-champagne-40
+                  class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-champagne-300/85 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-champagne-400"
+                >
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="guestBlessing" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                Wishes
+              </label>
+              <textarea
+                id="guestBlessing"
+                rows="3"
+                placeholder="Write a warm wish for Karim & Ashraqat..."
+                class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-champagne-300/85 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-champagne-400 resize-none"
+              ></textarea>
+            </div>
+
+            <p id="rsvpError" class="hidden text-xs text-terracotta-500 font-semibold"></p>
+
+            <button
+              type="submit"
+              class="w-full py-3 px-6 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-ivory-50 text-sm font-semibold tracking-wide shadow-sm transition cursor-pointer"
+            >
+              Confirm RSVP
+            </button>
+          </form>
+
+          <div id="rsvpConfirmationCard" class="hidden mt-4 p-4 rounded-2xl bg-ivory-50 border border-champagne-400/75 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-burgundy-700">Response Recorded</span>
+              <button id="editRsvpBtn" type="button" class="text-xs font-semibold text-champagne-600 underline cursor-pointer">
+                Edit
+              </button>
+            </div>
+            <p id="rsvpSummaryText" class="text-xs sm:text-sm text-ink-700"></p>
+            <a
+              id="whatsappShareRsvpBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-[#1F7A4C] hover:bg-[#18613C] text-white text-xs sm:text-sm font-semibold transition"
+            >
+              Send via WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const WEDDING = {
+        couple: 'Karim & Ashraqat',
+        dateISO: '2026-12-25T19:00:00',
+        venue: 'La Donna Hall, Dar El Markabat, Salah Salem, Cairo',
+        mapsUrl: 'https://maps.app.goo.gl/9xtCvpxbKAYVBnqr6?g_st=ac',
+        songUrl: './song.mp3',
+        whatsappPhone: '',
+      };
+
+      const STORAGE_KEY = 'ka_wedding_rsvp_v5';
+
+      const els = {
+        audio: document.getElementById('weddingSong'),
+        introScreen: document.getElementById('introScreen'),
+        openInvitationBtn: document.getElementById('openInvitationBtn'),
+        floatingMusicBtn: document.getElementById('floatingMusicBtn'),
+        musicNoteIcon: document.getElementById('musicNoteIcon'),
+        musicWaveBars: document.getElementById('musicWaveBars'),
+        floatingMusicLabel: document.getElementById('floatingMusicLabel'),
+        addToCalendarBtn: document.getElementById('addToCalendarBtn'),
+        cdDays: document.getElementById('cdDays'),
+        cdHours: document.getElementById('cdHours'),
+        cdMinutes: document.getElementById('cdMinutes'),
+        cdSeconds: document.getElementById('cdSeconds'),
+        countdownStatus: document.getElementById('countdownStatus'),
+        rsvpForm: document.getElementById('rsvpForm'),
+        guestName: document.getElementById('guestName'),
+        guestCount: document.getElementById('guestCount'),
+        guestCountWrapper: document.getElementById('guestCountWrapper'),
+        guestBlessing: document.getElementById('guestBlessing'),
+        rsvpError: document.getElementById('rsvpError'),
+        rsvpConfirmationCard: document.getElementById('rsvpConfirmationCard'),
+        rsvpSummaryText: document.getElementById('rsvpSummaryText'),
+        editRsvpBtn: document.getElementById('editRsvpBtn'),
+        whatsappShareRsvpBtn: document.getElementById('whatsappShareRsvpBtn'),
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage'),
+      };
+
+      function showToast(msg) {
+        els.toastMessage.textContent = msg;
+        els.toastBanner.classList.remove('hidden');
+        els.toastBanner.classList.add('flex');
+        setTimeout(() => {
+          els.toastBanner.classList.add('hidden');
+          els.toastBanner.classList.remove('flex');
+        }, 2800);
+      }
+
+      function syncMusicUI(active) {
+        els.musicNoteIcon.classList.toggle('hidden', active);
+        els.musicWaveBars.classList.toggle('hidden', !active);
+        els.musicWaveBars.classList.toggle('flex', active);
+        els.musicWaveBars.classList.toggle('music-playing', active);
+        els.floatingMusicBtn.setAttribute('aria-pressed', String(active));
+        els.floatingMusicLabel.textContent = active ? 'Pause Song' : 'A Thousand Years';
+      }
+
+      async function playSong() {
+        try {
+          await els.audio.play();
+          syncMusicUI(true);
+          return true;
+        } catch (_) {
+          syncMusicUI(false);
+          return false;
+        }
+      }
+
+      function pauseSong() {
+        els.audio.pause();
+        syncMusicUI(false);
+      }
+
+      window.openWeddingInvitation = function () {
+        if (els.introScreen) {
+          els.introScreen.style.display = 'none';
+          els.introScreen.classList.add('is-closed');
+        }
+        playSong();
+      };
+
+      els.openInvitationBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.openWeddingInvitation();
+      });
+
+      els.floatingMusicBtn.addEventListener('click', () => {
+        if (els.audio.paused) {
+          playSong();
+        } else {
+          pauseSong();
+        }
+      });
+
+      els.addToCalendarBtn.addEventListener('click', () => {
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'BEGIN:VEVENT',
+          'DTSTART:20261225T170000Z',
+          'DTEND:20261225T220000Z',
+          `SUMMARY:Wedding — ${WEDDING.couple}`,
+          `LOCATION:${WEDDING.venue}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Karim-and-Ashraqat-Wedding.ics';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Saved to Calendar');
+      });
+
+      function updateCountdown() {
+        const diff = new Date(WEDDING.dateISO).getTime() - Date.now();
+        if (diff <= 0) {
+          els.cdDays.textContent = els.cdHours.textContent = els.cdMinutes.textContent = els.cdSeconds.textContent = '00';
+          els.countdownStatus.textContent = 'The celebration has begun!';
+          return;
+        }
+        const s = Math.floor(diff / 1000);
+        els.cdDays.textContent = String(Math.floor(s / 86400)).padStart(2, '0');
+        els.cdHours.textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+        els.cdMinutes.textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        els.cdSeconds.textContent = String(s % 60).padStart(2, '0');
+      }
+
+      document.querySelectorAll('input[name="attendance"]').forEach((r) => {
+        r.addEventListener('change', () => {
+          const attending = document.querySelector('input[name="attendance"]:checked').value === 'attending';
+          els.guestCountWrapper.style.opacity = attending ? '1' : '0.45';
+          els.guestCount.disabled = !attending;
+        });
+      });
+
+      function renderRsvp(data) {
+        const gText = data.count === '1' ? '1 guest' : `${data.count} guests`;
+        els.rsvpSummaryText.textContent =
+          data.status === 'attending'
+            ? `${data.name} — Attending (${gText})${data.blessing ? ` • "${data.blessing}"` : ''}`
+            : `${data.name} — Unable to attend${data.blessing ? ` • "${data.blessing}"` : ''}`;
+
+        const msg = [
+          `Wedding RSVP — ${WEDDING.couple}`,
+          `Name: ${data.name}`,
+          `Status: ${data.status === 'attending' ? `Attending (${gText})` : 'Declined'}`,
+          data.blessing ? `Wishes: "${data.blessing}"` : ''
+        ].filter(Boolean).join('\n');
+
+        const phone = WEDDING.whatsappPhone.replace(/\D/g, '');
+        els.whatsappShareRsvpBtn.href = phone
+          ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+        els.rsvpForm.classList.add('hidden');
+        els.rsvpConfirmationCard.classList.remove('hidden');
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) renderRsvp(JSON.parse(saved));
+      } catch (_) {}
+
+      els.rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = els.guestName.value.trim();
+        if (!name) {
+          els.rsvpError.textContent = 'Please enter your name.';
+          els.rsvpError.classList.remove('hidden');
+          return;
+        }
+        els.rsvpError.classList.add('hidden');
+        const status = document.querySelector('input[name="attendance"]:checked').value;
+        const count = status === 'attending' ? els.guestCount.value : '0';
+        const blessing = els.guestBlessing.value.trim();
+        const payload = { name, status, count, blessing };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
+        renderRsvp(payload);
+        showToast('RSVP recorded');
+      });
+
+      els.editRsvpBtn.addEventListener('click', () => {
+        els.rsvpConfirmationCard.classList.add('hidden');
+        els.rsvpForm.classList.remove('hidden');
+      });
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
