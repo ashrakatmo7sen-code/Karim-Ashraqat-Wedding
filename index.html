@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Invitation — Ashrakat &amp; Karim</title>
 
-  <!-- Open Graph Meta Tags for WhatsApp / Social Media Link Preview -->
   <meta property="og:title" content="Wedding Invitation — Ashrakat & Karim" />
-  <meta property="og:description" content="Together with their families, Ashrakat & Karim request the pleasure of your company on Friday, December 25, 2026 at La Donna Hall, Dar El Markabat." />
+  <meta property="og:description" content="Friday, December 25, 2026 at 7:00 PM • La Donna Hall, Dar El Markabat, Salah Salem." />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,7 +16,6 @@
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -74,21 +71,16 @@
       overflow-x: hidden;
     }
 
-    .ivory-pattern {
+    .ivory-paper {
       background-color: #fdfbf7;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(198, 166, 100, 0.1) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(125, 53, 53, 0.07) 0%, transparent 45%),
-        radial-gradient(rgba(176, 141, 73, 0.15) 0.75px, transparent 0.75px);
+        radial-gradient(circle at 12% 18%, rgba(198, 166, 100, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(125, 53, 53, 0.07) 0%, transparent 45%),
+        radial-gradient(rgba(176, 141, 73, 0.14) 0.75px, transparent 0.75px);
       background-size: 100% 100%, 100% 100%, 28px 28px;
     }
 
-    .gold-frame {
-      border: 1px solid rgba(198, 166, 100, 0.48);
-      box-shadow: inset 0 0 0 1px rgba(198, 166, 100, 0.18);
-    }
-
-    .gold-foil-divider {
+    .gold-rule {
       background: linear-gradient(
         90deg,
         transparent 0%,
@@ -100,18 +92,12 @@
     }
 
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .animate-fade-up {
-      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes soundWave {
@@ -119,131 +105,538 @@
       50% { transform: scaleY(1); }
     }
 
-    .music-bar {
-      transform-origin: bottom;
-      transition: transform 0.25s ease;
-    }
-
+    .music-bar { transform-origin: bottom; }
     .music-playing .music-bar-1 { animation: soundWave 1.1s ease-in-out infinite 0s; }
     .music-playing .music-bar-2 { animation: soundWave 0.85s ease-in-out infinite 0.2s; }
     .music-playing .music-bar-3 { animation: soundWave 1.25s ease-in-out infinite 0.35s; }
     .music-playing .music-bar-4 { animation: soundWave 0.95s ease-in-out infinite 0.15s; }
-
-    @keyframes subtlePulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.45); }
-      70% { box-shadow: 0 0 0 12px rgba(197, 160, 89, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
-    }
-
-    .music-pulse-ring {
-      animation: subtlePulseRing 2.6s infinite;
-    }
   </style>
 </head>
-<body class="ivory-pattern min-h-screen flex flex-col selection:bg-champagne-300/40 selection:text-burgundy-700 pb-16 sm:pb-8">
+<body class="ivory-paper min-h-screen flex flex-col selection:bg-champagne-300/40 selection:text-burgundy-700">
 
-  <!-- Gentle Welcome Music Prompt (Dismissible) -->
+  <!-- Envelope / Welcome Screen (No Photos — Pure Typography & Gold Frame) -->
   <div
-    id="musicWelcomePill"
-    class="fixed top-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2.5 px-4 py-2 rounded-full bg-burgundy-700/95 text-ivory-50 backdrop-blur-md shadow-xl border border-[#C5A059]/60 max-w-[94vw] transition-all duration-300"
+    id="introScreen"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 ivory-paper transition-opacity duration-500"
   >
-    <span class="w-2 h-2 rounded-full bg-[#C5A059] animate-ping shrink-0"></span>
-    <span class="text-xs sm:text-sm font-display italic tracking-wide truncate">
-      Play soft romantic piano &amp; strings
-    </span>
-    <button
-      id="welcomePlayBtn"
-      type="button"
-      class="px-3 py-1 rounded-full bg-[#C5A059] hover:bg-[#b58e46] text-[#2A1E1B] text-xs font-semibold shrink-0 transition cursor-pointer"
-    >
-      Play
-    </button>
-    <button
-      id="welcomeDismissBtn"
-      type="button"
-      class="text-ivory-200/80 hover:text-ivory-50 text-sm px-1 cursor-pointer"
-      aria-label="Dismiss music prompt"
-    >
-      &times;
-    </button>
+    <div class="w-full max-w-lg bg-ivory-50 rounded-3xl shadow-card border border-champagne-400/50 p-7 sm:p-11 text-center">
+      <p class="text-[11px] uppercase tracking-[0.3em] text-champagne-600 font-semibold mb-4">
+        Wedding Celebration
+      </p>
+
+      <div class="w-16 h-16 mx-auto mb-5 rounded-full border border-champagne-400/70 bg-ivory-100 flex items-center justify-center">
+        <span class="font-display italic text-2xl font-semibold text-burgundy-700">A &amp; K</span>
+      </div>
+
+      <h2 class="font-display text-4xl sm:text-5xl font-bold text-burgundy-700 leading-tight mb-2">
+        Ashrakat &amp; Karim
+      </h2>
+      <p class="font-display italic text-lg sm:text-xl text-ink-700 mb-6">
+        Friday, December 25, 2026 &bull; 7:00 PM
+      </p>
+
+      <div class="h-px w-40 mx-auto gold-rule mb-7"></div>
+
+      <button
+        id="openInvitationBtn"
+        type="button"
+        class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-burgundy-600 hover:bg-burgundy-700 text-ivory-50 text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold shadow-sm transition cursor-pointer"
+      >
+        Open Invitation
+      </button>
+    </div>
   </div>
 
-  <!-- Floating Music Toggle Button (Bottom-Left) -->
+  <!-- Floating Music Control (Bottom-Left) -->
   <div class="fixed bottom-4 left-4 z-40 flex items-center gap-2.5">
     <button
       id="floatingMusicBtn"
       type="button"
       aria-label="Toggle romantic background music"
       aria-pressed="false"
-      class="group relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#5E1924] hover:bg-[#4A121B] text-[#FAF7F2] border-2 border-[#C5A059] shadow-xl flex items-center justify-center transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:ring-offset-2"
+      class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-burgundy-700 hover:bg-burgundy-600 text-ivory-50 border-2 border-champagne-400 shadow-xl flex items-center justify-center transition cursor-pointer"
     >
-      <svg
-        id="musicNoteIcon"
-        class="w-5 h-5 sm:w-6 sm:h-6 text-[#C5A059] transition-transform duration-300 group-hover:scale-110"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.9"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
+      <svg id="musicNoteIcon" class="w-5 h-5 sm:w-6 sm:h-6 text-champagne-300" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-2v13M9 19a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zm12-2a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
       </svg>
-
-      <div
-        id="musicWaveBars"
-        class="hidden items-end justify-center gap-[3px] h-5 w-6"
-        aria-hidden="true"
-      >
-        <span class="music-bar music-bar-1 w-[3px] h-4 rounded-full bg-[#C5A059]"></span>
-        <span class="music-bar music-bar-2 w-[3px] h-5 rounded-full bg-[#FAF7F2]"></span>
-        <span class="music-bar music-bar-3 w-[3px] h-3.5 rounded-full bg-[#C5A059]"></span>
-        <span class="music-bar music-bar-4 w-[3px] h-4.5 rounded-full bg-[#FAF7F2]"></span>
+      <div id="musicWaveBars" class="hidden items-end justify-center gap-[3px] h-5 w-6" aria-hidden="true">
+        <span class="music-bar music-bar-1 w-[3px] h-4 rounded-full bg-champagne-300"></span>
+        <span class="music-bar music-bar-2 w-[3px] h-5 rounded-full bg-ivory-50"></span>
+        <span class="music-bar music-bar-3 w-[3px] h-3.5 rounded-full bg-champagne-300"></span>
+        <span class="music-bar music-bar-4 w-[3px] h-4.5 rounded-full bg-ivory-50"></span>
       </div>
     </button>
-
-    <div
-      id="floatingMusicLabel"
-      class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF7F2]/95 border border-[#C5A059]/60 shadow-soft text-xs font-medium text-[#5E1924] backdrop-blur-sm pointer-events-none"
-    >
-      <span id="floatingMusicStatusText">Play Romantic Melody</span>
-    </div>
+    <span id="floatingMusicLabel" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-ivory-50/95 border border-champagne-400/50 text-xs font-medium text-burgundy-700 shadow-soft">
+      Romantic Melody
+    </span>
   </div>
 
-  <!-- Floating Status Toast -->
+  <!-- Toast Notification -->
   <div
     id="toastBanner"
     role="status"
     aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-burgundy-700 text-ivory-50 text-xs sm:text-sm font-medium shadow-xl border border-champagne-400/50 max-w-[90vw]"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-2xl bg-burgundy-700 text-ivory-50 text-xs sm:text-sm font-medium shadow-xl border border-champagne-400/50"
   >
-    <svg class="w-4 h-4 text-champagne-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-    <span id="toastMessage">Confirmed</span>
+    <span id="toastMessage">Done</span>
   </div>
 
   <!-- Main Invitation Card -->
-  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-14 sm:pt-12 pb-6">
-    <article class="relative bg-ivory-50/95 rounded-3xl shadow-card gold-frame p-4 sm:p-10 md:p-14 overflow-hidden animate-fade-up">
+  <main id="invitationMain" class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <article class="bg-ivory-50/95 rounded-3xl shadow-card border border-champagne-400/45 p-4 sm:p-10 md:p-12 animate-fade-up">
+      <div class="border border-champagne-300/65 rounded-2xl px-4 py-9 sm:px-10 sm:py-12 text-center">
 
-      <!-- Top-Left Botanical Floral SVG -->
-      <svg
-        class="pointer-events-none select-none absolute -top-3 -left-3 w-28 sm:w-48 h-28 sm:h-48 text-champagne-400/40"
-        viewBox="0 0 200 200"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path d="M10 10C70 15 120 45 155 95C175 123 185 152 190 185" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-        <path d="M52 16C54 38 44 54 26 60C28 38 38 22 52 16Z" fill="#7D3535" fill-opacity="0.14" stroke="currentColor" stroke-width="1.2" />
-        <path d="M88 32C102 48 102 68 90 82C76 66 76 46 88 32Z" fill="#C6A664" fill-opacity="0.24" stroke="currentColor" stroke-width="1.2" />
-        <path d="M68 58C48 60 34 72 28 90C48 88 62 76 68 58Z" fill="#C46D52" fill-opacity="0.14" stroke="currentColor" stroke-width="1.2" />
-        <path d="M126 66C144 72 154 88 152 108C134 102 124 86 126 66Z" fill="#7D3535" fill-opacity="0.12" stroke="currentColor" stroke-width="1.2" />
-        <path d="M110 92C92 98 82 114 84 134C102 128 112 112 110 92Z" fill="#C6A664" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2" />
-        <circle cx="36" cy="24" r="3.5" fill="#7D3535" fill-opacity="0.28" />
-        <circle cx="78" cy="48" r="2.5" fill="#C46D52" fill-opacity="0.35" />
-      </svg>
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-champagne-600 font-semibold mb-3">
+          Together With Their Families
+        </p>
+        <p class="font-display italic text-lg sm:text-xl text-ink-700 mb-6">
+          Request the pleasure of your company at the celebration of their marriage
+        </p>
 
-      <!-- Top-Right Botanical Floral SVG (Mirrored) -->
-      <svg
-        class="pointer-events-none select-none absolute -top-3 -right-3 w-28 sm:w-48 h-28 sm:h-48 text-
-        
+        <div class="h-px w-44 sm:w-60 mx-auto gold-rule mb-7"></div>
+
+        <!-- Names -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-5 mb-7">
+          <h1 class="font-display text-5xl sm:text-6xl font-bold text-burgundy-700 leading-tight">
+            Ashrakat
+          </h1>
+          <span class="font-display italic text-3xl sm:text-5xl text-champagne-500">&amp;</span>
+          <h2 class="font-display text-5xl sm:text-6xl font-bold text-burgundy-700 leading-tight">
+            Karim
+          </h2>
+        </div>
+
+        <p class="max-w-lg mx-auto font-display italic text-lg sm:text-xl text-burgundy-600 leading-relaxed mb-10 px-4 py-3.5 rounded-2xl bg-ivory-100 border border-champagne-300/50">
+          &ldquo;Two souls with but a single thought, two hearts that beat as one. Join us as we begin our forever together.&rdquo;
+        </p>
+
+        <!-- Date & Venue -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left mb-10">
+          <div class="bg-ivory-100/90 rounded-2xl p-5 sm:p-6 border border-champagne-300/55 shadow-soft flex flex-col justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-widest font-semibold text-champagne-600 mb-2">
+                Date &amp; Time
+              </p>
+              <p class="font-display text-2xl sm:text-[26px] font-bold text-ink-900 mb-1">
+                Friday, December 25, 2026
+              </p>
+              <p class="text-sm text-ink-700 font-medium">
+                7:00 PM
+              </p>
+            </div>
+            <button
+              id="addToCalendarBtn"
+              type="button"
+              class="mt-5 w-full py-2.5 px-4 rounded-xl bg-ivory-50 hover:bg-ivory-200 text-burgundy-700 border border-champagne-400/70 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Add to Calendar
+            </button>
+          </div>
+
+          <div class="bg-ivory-100/90 rounded-2xl p-5 sm:p-6 border border-champagne-300/55 shadow-soft flex flex-col justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-widest font-semibold text-terracotta-500 mb-2">
+                Venue
+              </p>
+              <p class="font-display text-2xl sm:text-[26px] font-bold text-ink-900 mb-1">
+                La Donna Hall
+              </p>
+              <p class="text-xs sm:text-sm text-ink-700">
+                Dar El Markabat, Salah Salem, Cairo
+              </p>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=La+Donna+Hall+Dar+El+Markabat+Salah+Salem+Cairo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 w-full py-2.5 px-4 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-ivory-50 text-xs sm:text-sm font-semibold text-center transition shadow-sm"
+            >
+              View Location on Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="max-w-xl mx-auto mb-10">
+          <p class="text-xs uppercase tracking-[0.22em] font-semibold text-burgundy-600 mb-4">
+            Countdown to the Big Day
+          </p>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3">
+            <div class="bg-ivory-100 rounded-2xl py-3.5 px-1 border border-champagne-300/55 shadow-soft">
+              <div id="cdDays" class="font-display text-2xl sm:text-4xl font-bold text-burgundy-700">00</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-ink-500 mt-1">Days</div>
+            </div>
+            <div class="bg-ivory-100 rounded-2xl py-3.5 px-1 border border-champagne-300/55 shadow-soft">
+              <div id="cdHours" class="font-display text-2xl sm:text-4xl font-bold text-burgundy-700">00</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-ink-500 mt-1">Hours</div>
+            </div>
+            <div class="bg-ivory-100 rounded-2xl py-3.5 px-1 border border-champagne-300/55 shadow-soft">
+              <div id="cdMinutes" class="font-display text-2xl sm:text-4xl font-bold text-burgundy-700">00</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-ink-500 mt-1">Minutes</div>
+            </div>
+            <div class="bg-ivory-100 rounded-2xl py-3.5 px-1 border border-champagne-300/55 shadow-soft">
+              <div id="cdSeconds" class="font-display text-2xl sm:text-4xl font-bold text-terracotta-500">00</div>
+              <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-ink-500 mt-1">Seconds</div>
+            </div>
+          </div>
+          <p id="countdownStatus" class="text-xs text-ink-500 mt-3"></p>
+        </div>
+
+        <div class="h-px w-44 sm:w-60 mx-auto gold-rule mb-9"></div>
+
+        <!-- RSVP -->
+        <section aria-labelledby="rsvpHeading" class="max-w-lg mx-auto text-left bg-ivory-100/85 rounded-2xl p-5 sm:p-7 border border-champagne-300/55 shadow-soft">
+          <div class="text-center mb-5">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-champagne-600 font-semibold mb-1">
+              Kindly Respond
+            </p>
+            <h3 id="rsvpHeading" class="font-display text-3xl sm:text-4xl font-bold text-burgundy-700">
+              R.S.V.P.
+            </h3>
+          </div>
+
+          <form id="rsvpForm" class="space-y-4" novalidate>
+            <div>
+              <label for="guestName" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                Full Name <span class="text-terracotta-500">*</span>
+              </label>
+              <input
+                id="guestName"
+                type="text"
+                required
+                placeholder="Enter your name"
+                class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-champagne-300/85 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-champagne-400"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                  Attendance
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="attendance" value="attending" checked class="sr-only peer" />
+                    <div class="text-center py-2.5 px-2 rounded-xl border border-champagne-300/85 bg-ivory-50 text-xs sm:text-sm font-medium text-ink-700 peer-checked:bg-burgundy-600 peer-checked:text-ivory-50 peer-checked:border-burgundy-600 transition">
+                      Accept
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="attendance" value="not_attending" class="sr-only peer" />
+                    <div class="text-center py-2.5 px-2 rounded-xl border border-champagne-300/85 bg-ivory-50 text-xs sm:text-sm font-medium text-ink-700 peer-checked:bg-terracotta-500 peer-checked:text-ivory-50 peer-checked:border-terracotta-500 transition">
+                      Decline
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div id="guestCountWrapper">
+                <label for="guestCount" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                  Guests
+                </label>
+                <select
+                  id="guestCount"
+                  class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-champagne-300/85 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-champagne-400"
+                >
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="guestBlessing" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
+                Wishes
+              </label>
+              <textarea
+                id="guestBlessing"
+                rows="3"
+                placeholder="Write a warm wish for Ashrakat & Karim..."
+                class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-champagne-300/85 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-champagne-400 resize-none"
+              ></textarea>
+            </div>
+
+            <p id="rsvpError" class="hidden text-xs text-terracotta-500 font-semibold"></p>
+
+            <button
+              type="submit"
+              class="w-full py-3 px-6 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-ivory-50 text-sm font-semibold tracking-wide shadow-sm transition cursor-pointer"
+            >
+              Confirm RSVP
+            </button>
+          </form>
+
+          <div id="rsvpConfirmationCard" class="hidden mt-4 p-4 rounded-2xl bg-ivory-50 border border-champagne-400/75 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-burgundy-700">Response Recorded</span>
+              <button id="editRsvpBtn" type="button" class="text-xs font-semibold text-champagne-600 underline cursor-pointer">
+                Edit
+              </button>
+            </div>
+            <p id="rsvpSummaryText" class="text-xs sm:text-sm text-ink-700"></p>
+            <a
+              id="whatsappShareRsvpBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-[#1F7A4C] hover:bg-[#18613C] text-white text-xs sm:text-sm font-semibold transition"
+            >
+              Send via WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const WEDDING = {
+        couple: 'Ashrakat & Karim',
+        dateISO: '2026-12-25T19:00:00',
+        venue: 'La Donna Hall, Dar El Markabat, Salah Salem, Cairo',
+        whatsappPhone: '', // اختياري: ضع رقمك بدون + مثل 201xxxxxxxxx
+      };
+
+      const STORAGE_KEY = 'ak_wedding_rsvp_nophoto_v1';
+
+      const els = {
+        introScreen: document.getElementById('introScreen'),
+        openInvitationBtn: document.getElementById('openInvitationBtn'),
+        floatingMusicBtn: document.getElementById('floatingMusicBtn'),
+        musicNoteIcon: document.getElementById('musicNoteIcon'),
+        musicWaveBars: document.getElementById('musicWaveBars'),
+        floatingMusicLabel: document.getElementById('floatingMusicLabel'),
+        addToCalendarBtn: document.getElementById('addToCalendarBtn'),
+        cdDays: document.getElementById('cdDays'),
+        cdHours: document.getElementById('cdHours'),
+        cdMinutes: document.getElementById('cdMinutes'),
+        cdSeconds: document.getElementById('cdSeconds'),
+        countdownStatus: document.getElementById('countdownStatus'),
+        rsvpForm: document.getElementById('rsvpForm'),
+        guestName: document.getElementById('guestName'),
+        guestCount: document.getElementById('guestCount'),
+        guestCountWrapper: document.getElementById('guestCountWrapper'),
+        guestBlessing: document.getElementById('guestBlessing'),
+        rsvpError: document.getElementById('rsvpError'),
+        rsvpConfirmationCard: document.getElementById('rsvpConfirmationCard'),
+        rsvpSummaryText: document.getElementById('rsvpSummaryText'),
+        editRsvpBtn: document.getElementById('editRsvpBtn'),
+        whatsappShareRsvpBtn: document.getElementById('whatsappShareRsvpBtn'),
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage'),
+      };
+
+      function showToast(msg) {
+        els.toastMessage.textContent = msg;
+        els.toastBanner.classList.remove('hidden');
+        els.toastBanner.classList.add('flex');
+        setTimeout(() => {
+          els.toastBanner.classList.add('hidden');
+          els.toastBanner.classList.remove('flex');
+        }, 2600);
+      }
+
+      // Romantic Piano & Strings Synthesizer
+      const MusicEngine = (function () {
+        let ctx = null, masterGain = null, timer = null, playing = false, step = 0, nextTime = 0;
+        const CHORDS = [
+          { bass: 146.83, pad: [293.66, 369.99, 440.0], arp: [587.33, 440.0, 587.33, 659.25, 739.99, 659.25, 587.33, 440.0] },
+          { bass: 110.0, pad: [220.0, 277.18, 329.63], arp: [554.37, 440.0, 554.37, 659.25, 493.88, 440.0, 329.63, 440.0] },
+          { bass: 123.47, pad: [246.94, 293.66, 369.99], arp: [493.88, 369.99, 493.88, 587.33, 659.25, 587.33, 493.88, 369.99] },
+          { bass: 98.0, pad: [196.0, 246.94, 293.66], arp: [392.0, 293.66, 392.0, 493.88, 587.33, 493.88, 392.0, 293.66] },
+        ];
+
+        function ensureCtx() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.value = 0.2;
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') ctx.resume();
+        }
+
+        function playTone(freq, t, dur, vel, type = 'triangle') {
+          if (!ctx || !masterGain) return;
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          env.gain.setValueAtTime(0.0001, t);
+          env.gain.linearRampToValueAtTime(vel, t + 0.025);
+          env.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc.connect(env);
+          env.connect(masterGain);
+          osc.start(t);
+          osc.stop(t + dur + 0.05);
+        }
+
+        function schedule() {
+          if (!playing || !ctx) return;
+          const dur = 0.45;
+          while (nextTime < ctx.currentTime + 0.3) {
+            const c = CHORDS[Math.floor(step / 8) % CHORDS.length];
+            const n = step % 8;
+            if (n === 0) {
+              playTone(c.bass, nextTime, dur * 6, 0.14, 'sine');
+              c.pad.forEach((f) => playTone(f, nextTime, dur * 7.5, 0.035, 'sine'));
+            }
+            playTone(c.arp[n], nextTime, dur * 2.2, n % 4 === 0 ? 0.13 : 0.095, 'triangle');
+            nextTime += dur;
+            step = (step + 1) % (CHORDS.length * 8);
+          }
+        }
+
+        return {
+          start() {
+            ensureCtx();
+            if (playing) return;
+            playing = true;
+            nextTime = ctx.currentTime + 0.05;
+            schedule();
+            timer = setInterval(schedule, 100);
+          },
+          stop() {
+            playing = false;
+            if (timer) { clearInterval(timer); timer = null; }
+          },
+          get playing() { return playing; }
+        };
+      })();
+
+      function syncMusicUI(active) {
+        els.musicNoteIcon.classList.toggle('hidden', active);
+        els.musicWaveBars.classList.toggle('hidden', !active);
+        els.musicWaveBars.classList.toggle('flex', active);
+        els.musicWaveBars.classList.toggle('music-playing', active);
+        els.floatingMusicBtn.setAttribute('aria-pressed', String(active));
+        els.floatingMusicLabel.textContent = active ? 'Pause Melody' : 'Romantic Melody';
+      }
+
+      els.openInvitationBtn.addEventListener('click', () => {
+        els.introScreen.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => els.introScreen.classList.add('hidden'), 500);
+        try {
+          MusicEngine.start();
+          syncMusicUI(true);
+        } catch (_) {}
+      });
+
+      els.floatingMusicBtn.addEventListener('click', () => {
+        if (MusicEngine.playing) {
+          MusicEngine.stop();
+          syncMusicUI(false);
+        } else {
+          MusicEngine.start();
+          syncMusicUI(true);
+        }
+      });
+
+      els.addToCalendarBtn.addEventListener('click', () => {
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'BEGIN:VEVENT',
+          'DTSTART:20261225T170000Z',
+          'DTEND:20261225T220000Z',
+          `SUMMARY:Wedding — ${WEDDING.couple}`,
+          `LOCATION:${WEDDING.venue}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Ashrakat-and-Karim-Wedding.ics';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Saved to Calendar');
+      });
+
+      function updateCountdown() {
+        const diff = new Date(WEDDING.dateISO).getTime() - Date.now();
+        if (diff <= 0) {
+          els.cdDays.textContent = els.cdHours.textContent = els.cdMinutes.textContent = els.cdSeconds.textContent = '00';
+          els.countdownStatus.textContent = 'The celebration has begun!';
+          return;
+        }
+        const s = Math.floor(diff / 1000);
+        els.cdDays.textContent = String(Math.floor(s / 86400)).padStart(2, '0');
+        els.cdHours.textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+        els.cdMinutes.textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        els.cdSeconds.textContent = String(s % 60).padStart(2, '0');
+      }
+
+      document.querySelectorAll('input[name="attendance"]').forEach((r) => {
+        r.addEventListener('change', () => {
+          const attending = document.querySelector('input[name="attendance"]:checked').value === 'attending';
+          els.guestCountWrapper.style.opacity = attending ? '1' : '0.45';
+          els.guestCount.disabled = !attending;
+        });
+      });
+
+      function renderRsvp(data) {
+        const gText = data.count === '1' ? '1 guest' : `${data.count} guests`;
+        els.rsvpSummaryText.textContent =
+          data.status === 'attending'
+            ? `${data.name} — Attending (${gText})${data.blessing ? ` • "${data.blessing}"` : ''}`
+            : `${data.name} — Unable to attend${data.blessing ? ` • "${data.blessing}"` : ''}`;
+
+        const msg = [
+          `Wedding RSVP — ${WEDDING.couple}`,
+          `Name: ${data.name}`,
+          `Status: ${data.status === 'attending' ? `Attending (${gText})` : 'Declined'}`,
+          data.blessing ? `Wishes: "${data.blessing}"` : ''
+        ].filter(Boolean).join('\n');
+
+        const phone = WEDDING.whatsappPhone.replace(/\D/g, '');
+        els.whatsappShareRsvpBtn.href = phone
+          ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+        els.rsvpForm.classList.add('hidden');
+        els.rsvpConfirmationCard.classList.remove('hidden');
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) renderRsvp(JSON.parse(saved));
+      } catch (_) {}
+
+      els.rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = els.guestName.value.trim();
+        if (!name) {
+          els.rsvpError.textContent = 'Please enter your name.';
+          els.rsvpError.classList.remove('hidden');
+          return;
+        }
+        els.rsvpError.classList.add('hidden');
+        const status = document.querySelector('input[name="attendance"]:checked').value;
+        const count = status === 'attending' ? els.guestCount.value : '0';
+        const blessing = els.guestBlessing.value.trim();
+        const payload = { name, status, count, blessing };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
+        renderRsvp(payload);
+        showToast('RSVP recorded');
+      });
+
+      els.editRsvpBtn.addEventListener('click', () => {
+        els.rsvpConfirmationCard.classList.add('hidden');
+        els.rsvpForm.classList.remove('hidden');
+      });
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
