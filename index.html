@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation — Ashrakat &amp; Karim</title>
+  <title>Wedding Invitation — Karim &amp; Ashraqat</title>
 
-  <meta property="og:title" content="Wedding Invitation — Ashrakat & Karim" />
+  <meta property="og:title" content="Wedding Invitation — Karim &amp; Ashraqat" />
   <meta property="og:description" content="Friday, December 25, 2026 at 7:00 PM • La Donna Hall, Dar El Markabat, Salah Salem." />
   <meta property="og:type" content="website" />
 
@@ -114,7 +114,10 @@
 </head>
 <body class="ivory-paper min-h-screen flex flex-col selection:bg-champagne-300/40 selection:text-burgundy-700">
 
-  <!-- Envelope / Welcome Screen (No Photos — Pure Typography & Gold Frame) -->
+  <!-- Audio Element for the Full Song -->
+  <audio id="weddingSong" loop preload="auto"></audio>
+
+  <!-- Welcome Cover Screen -->
   <div
     id="introScreen"
     class="fixed inset-0 z-50 flex items-center justify-center p-4 ivory-paper transition-opacity duration-500"
@@ -125,11 +128,11 @@
       </p>
 
       <div class="w-16 h-16 mx-auto mb-5 rounded-full border border-champagne-400/70 bg-ivory-100 flex items-center justify-center">
-        <span class="font-display italic text-2xl font-semibold text-burgundy-700">A &amp; K</span>
+        <span class="font-display italic text-2xl font-semibold text-burgundy-700">K &amp; A</span>
       </div>
 
       <h2 class="font-display text-4xl sm:text-5xl font-bold text-burgundy-700 leading-tight mb-2">
-        Ashrakat &amp; Karim
+        Karim &amp; Ashraqat
       </h2>
       <p class="font-display italic text-lg sm:text-xl text-ink-700 mb-6">
         Friday, December 25, 2026 &bull; 7:00 PM
@@ -152,7 +155,7 @@
     <button
       id="floatingMusicBtn"
       type="button"
-      aria-label="Toggle romantic background music"
+      aria-label="Toggle wedding song"
       aria-pressed="false"
       class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-burgundy-700 hover:bg-burgundy-600 text-ivory-50 border-2 border-champagne-400 shadow-xl flex items-center justify-center transition cursor-pointer"
     >
@@ -167,7 +170,7 @@
       </div>
     </button>
     <span id="floatingMusicLabel" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-ivory-50/95 border border-champagne-400/50 text-xs font-medium text-burgundy-700 shadow-soft">
-      Romantic Melody
+      A Thousand Years
     </span>
   </div>
 
@@ -198,17 +201,24 @@
         <!-- Names -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-5 mb-7">
           <h1 class="font-display text-5xl sm:text-6xl font-bold text-burgundy-700 leading-tight">
-            Ashrakat
+            Karim
           </h1>
           <span class="font-display italic text-3xl sm:text-5xl text-champagne-500">&amp;</span>
           <h2 class="font-display text-5xl sm:text-6xl font-bold text-burgundy-700 leading-tight">
-            Karim
+            Ashraqat
           </h2>
         </div>
 
-        <p class="max-w-lg mx-auto font-display italic text-lg sm:text-xl text-burgundy-600 leading-relaxed mb-10 px-4 py-3.5 rounded-2xl bg-ivory-100 border border-champagne-300/50">
-          &ldquo;Two souls with but a single thought, two hearts that beat as one. Join us as we begin our forever together.&rdquo;
-        </p>
+        <!-- Invitation Message -->
+        <div class="max-w-xl mx-auto mb-10 px-5 py-4 rounded-2xl bg-ivory-100 border border-champagne-300/50 space-y-2">
+          <p class="font-display italic text-lg sm:text-xl text-burgundy-700 leading-relaxed">
+            Two souls, one heart, one beautiful journey. ♥️
+          </p>
+          <p class="font-display italic text-base sm:text-lg text-burgundy-600 leading-relaxed">
+            With love in our hearts and dreams in our eyes,<br />
+            we invite you to join us as we begin our forever together under the winter stars.✨♥️
+          </p>
+        </div>
 
         <!-- Date & Venue -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left mb-10">
@@ -246,7 +256,7 @@
               </p>
             </div>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=La+Donna+Hall+Dar+El+Markabat+Salah+Salem+Cairo"
+              href="https://maps.app.goo.gl/9xtCvpxbKAYVBnqr6?g_st=ac"
               target="_blank"
               rel="noopener noreferrer"
               class="mt-5 w-full py-2.5 px-4 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-ivory-50 text-xs sm:text-sm font-semibold text-center transition shadow-sm"
@@ -336,307 +346,4 @@
                 </label>
                 <select
                   id="guestCount"
-                  class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-champagne-300/85 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-champagne-400"
-                >
-                  <option value="1">1 Guest</option>
-                  <option value="2" selected>2 Guests</option>
-                  <option value="3">3 Guests</option>
-                  <option value="4">4 Guests</option>
-                  <option value="5">5 Guests</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label for="guestBlessing" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
-                Wishes
-              </label>
-              <textarea
-                id="guestBlessing"
-                rows="3"
-                placeholder="Write a warm wish for Ashrakat & Karim..."
-                class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-champagne-300/85 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-champagne-400 resize-none"
-              ></textarea>
-            </div>
-
-            <p id="rsvpError" class="hidden text-xs text-terracotta-500 font-semibold"></p>
-
-            <button
-              type="submit"
-              class="w-full py-3 px-6 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-ivory-50 text-sm font-semibold tracking-wide shadow-sm transition cursor-pointer"
-            >
-              Confirm RSVP
-            </button>
-          </form>
-
-          <div id="rsvpConfirmationCard" class="hidden mt-4 p-4 rounded-2xl bg-ivory-50 border border-champagne-400/75 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-burgundy-700">Response Recorded</span>
-              <button id="editRsvpBtn" type="button" class="text-xs font-semibold text-champagne-600 underline cursor-pointer">
-                Edit
-              </button>
-            </div>
-            <p id="rsvpSummaryText" class="text-xs sm:text-sm text-ink-700"></p>
-            <a
-              id="whatsappShareRsvpBtn"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-[#1F7A4C] hover:bg-[#18613C] text-white text-xs sm:text-sm font-semibold transition"
-            >
-              Send via WhatsApp
-            </a>
-          </div>
-        </section>
-
-      </div>
-    </article>
-  </main>
-
-  <script>
-    (function () {
-      'use strict';
-
-      const WEDDING = {
-        couple: 'Ashrakat & Karim',
-        dateISO: '2026-12-25T19:00:00',
-        venue: 'La Donna Hall, Dar El Markabat, Salah Salem, Cairo',
-        whatsappPhone: '', // اختياري: ضع رقمك بدون + مثل 201xxxxxxxxx
-      };
-
-      const STORAGE_KEY = 'ak_wedding_rsvp_nophoto_v1';
-
-      const els = {
-        introScreen: document.getElementById('introScreen'),
-        openInvitationBtn: document.getElementById('openInvitationBtn'),
-        floatingMusicBtn: document.getElementById('floatingMusicBtn'),
-        musicNoteIcon: document.getElementById('musicNoteIcon'),
-        musicWaveBars: document.getElementById('musicWaveBars'),
-        floatingMusicLabel: document.getElementById('floatingMusicLabel'),
-        addToCalendarBtn: document.getElementById('addToCalendarBtn'),
-        cdDays: document.getElementById('cdDays'),
-        cdHours: document.getElementById('cdHours'),
-        cdMinutes: document.getElementById('cdMinutes'),
-        cdSeconds: document.getElementById('cdSeconds'),
-        countdownStatus: document.getElementById('countdownStatus'),
-        rsvpForm: document.getElementById('rsvpForm'),
-        guestName: document.getElementById('guestName'),
-        guestCount: document.getElementById('guestCount'),
-        guestCountWrapper: document.getElementById('guestCountWrapper'),
-        guestBlessing: document.getElementById('guestBlessing'),
-        rsvpError: document.getElementById('rsvpError'),
-        rsvpConfirmationCard: document.getElementById('rsvpConfirmationCard'),
-        rsvpSummaryText: document.getElementById('rsvpSummaryText'),
-        editRsvpBtn: document.getElementById('editRsvpBtn'),
-        whatsappShareRsvpBtn: document.getElementById('whatsappShareRsvpBtn'),
-        toastBanner: document.getElementById('toastBanner'),
-        toastMessage: document.getElementById('toastMessage'),
-      };
-
-      function showToast(msg) {
-        els.toastMessage.textContent = msg;
-        els.toastBanner.classList.remove('hidden');
-        els.toastBanner.classList.add('flex');
-        setTimeout(() => {
-          els.toastBanner.classList.add('hidden');
-          els.toastBanner.classList.remove('flex');
-        }, 2600);
-      }
-
-      // Romantic Piano & Strings Synthesizer
-      const MusicEngine = (function () {
-        let ctx = null, masterGain = null, timer = null, playing = false, step = 0, nextTime = 0;
-        const CHORDS = [
-          { bass: 146.83, pad: [293.66, 369.99, 440.0], arp: [587.33, 440.0, 587.33, 659.25, 739.99, 659.25, 587.33, 440.0] },
-          { bass: 110.0, pad: [220.0, 277.18, 329.63], arp: [554.37, 440.0, 554.37, 659.25, 493.88, 440.0, 329.63, 440.0] },
-          { bass: 123.47, pad: [246.94, 293.66, 369.99], arp: [493.88, 369.99, 493.88, 587.33, 659.25, 587.33, 493.88, 369.99] },
-          { bass: 98.0, pad: [196.0, 246.94, 293.66], arp: [392.0, 293.66, 392.0, 493.88, 587.33, 493.88, 392.0, 293.66] },
-        ];
-
-        function ensureCtx() {
-          if (!ctx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            ctx = new AudioCtx();
-            masterGain = ctx.createGain();
-            masterGain.gain.value = 0.2;
-            masterGain.connect(ctx.destination);
-          }
-          if (ctx.state === 'suspended') ctx.resume();
-        }
-
-        function playTone(freq, t, dur, vel, type = 'triangle') {
-          if (!ctx || !masterGain) return;
-          const osc = ctx.createOscillator();
-          const env = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, t);
-          env.gain.setValueAtTime(0.0001, t);
-          env.gain.linearRampToValueAtTime(vel, t + 0.025);
-          env.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-          osc.connect(env);
-          env.connect(masterGain);
-          osc.start(t);
-          osc.stop(t + dur + 0.05);
-        }
-
-        function schedule() {
-          if (!playing || !ctx) return;
-          const dur = 0.45;
-          while (nextTime < ctx.currentTime + 0.3) {
-            const c = CHORDS[Math.floor(step / 8) % CHORDS.length];
-            const n = step % 8;
-            if (n === 0) {
-              playTone(c.bass, nextTime, dur * 6, 0.14, 'sine');
-              c.pad.forEach((f) => playTone(f, nextTime, dur * 7.5, 0.035, 'sine'));
-            }
-            playTone(c.arp[n], nextTime, dur * 2.2, n % 4 === 0 ? 0.13 : 0.095, 'triangle');
-            nextTime += dur;
-            step = (step + 1) % (CHORDS.length * 8);
-          }
-        }
-
-        return {
-          start() {
-            ensureCtx();
-            if (playing) return;
-            playing = true;
-            nextTime = ctx.currentTime + 0.05;
-            schedule();
-            timer = setInterval(schedule, 100);
-          },
-          stop() {
-            playing = false;
-            if (timer) { clearInterval(timer); timer = null; }
-          },
-          get playing() { return playing; }
-        };
-      })();
-
-      function syncMusicUI(active) {
-        els.musicNoteIcon.classList.toggle('hidden', active);
-        els.musicWaveBars.classList.toggle('hidden', !active);
-        els.musicWaveBars.classList.toggle('flex', active);
-        els.musicWaveBars.classList.toggle('music-playing', active);
-        els.floatingMusicBtn.setAttribute('aria-pressed', String(active));
-        els.floatingMusicLabel.textContent = active ? 'Pause Melody' : 'Romantic Melody';
-      }
-
-      els.openInvitationBtn.addEventListener('click', () => {
-        els.introScreen.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => els.introScreen.classList.add('hidden'), 500);
-        try {
-          MusicEngine.start();
-          syncMusicUI(true);
-        } catch (_) {}
-      });
-
-      els.floatingMusicBtn.addEventListener('click', () => {
-        if (MusicEngine.playing) {
-          MusicEngine.stop();
-          syncMusicUI(false);
-        } else {
-          MusicEngine.start();
-          syncMusicUI(true);
-        }
-      });
-
-      els.addToCalendarBtn.addEventListener('click', () => {
-        const ics = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'BEGIN:VEVENT',
-          'DTSTART:20261225T170000Z',
-          'DTEND:20261225T220000Z',
-          `SUMMARY:Wedding — ${WEDDING.couple}`,
-          `LOCATION:${WEDDING.venue}`,
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'Ashrakat-and-Karim-Wedding.ics';
-        a.click();
-        URL.revokeObjectURL(a.href);
-        showToast('Saved to Calendar');
-      });
-
-      function updateCountdown() {
-        const diff = new Date(WEDDING.dateISO).getTime() - Date.now();
-        if (diff <= 0) {
-          els.cdDays.textContent = els.cdHours.textContent = els.cdMinutes.textContent = els.cdSeconds.textContent = '00';
-          els.countdownStatus.textContent = 'The celebration has begun!';
-          return;
-        }
-        const s = Math.floor(diff / 1000);
-        els.cdDays.textContent = String(Math.floor(s / 86400)).padStart(2, '0');
-        els.cdHours.textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
-        els.cdMinutes.textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-        els.cdSeconds.textContent = String(s % 60).padStart(2, '0');
-      }
-
-      document.querySelectorAll('input[name="attendance"]').forEach((r) => {
-        r.addEventListener('change', () => {
-          const attending = document.querySelector('input[name="attendance"]:checked').value === 'attending';
-          els.guestCountWrapper.style.opacity = attending ? '1' : '0.45';
-          els.guestCount.disabled = !attending;
-        });
-      });
-
-      function renderRsvp(data) {
-        const gText = data.count === '1' ? '1 guest' : `${data.count} guests`;
-        els.rsvpSummaryText.textContent =
-          data.status === 'attending'
-            ? `${data.name} — Attending (${gText})${data.blessing ? ` • "${data.blessing}"` : ''}`
-            : `${data.name} — Unable to attend${data.blessing ? ` • "${data.blessing}"` : ''}`;
-
-        const msg = [
-          `Wedding RSVP — ${WEDDING.couple}`,
-          `Name: ${data.name}`,
-          `Status: ${data.status === 'attending' ? `Attending (${gText})` : 'Declined'}`,
-          data.blessing ? `Wishes: "${data.blessing}"` : ''
-        ].filter(Boolean).join('\n');
-
-        const phone = WEDDING.whatsappPhone.replace(/\D/g, '');
-        els.whatsappShareRsvpBtn.href = phone
-          ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-
-        els.rsvpForm.classList.add('hidden');
-        els.rsvpConfirmationCard.classList.remove('hidden');
-      }
-
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) renderRsvp(JSON.parse(saved));
-      } catch (_) {}
-
-      els.rsvpForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = els.guestName.value.trim();
-        if (!name) {
-          els.rsvpError.textContent = 'Please enter your name.';
-          els.rsvpError.classList.remove('hidden');
-          return;
-        }
-        els.rsvpError.classList.add('hidden');
-        const status = document.querySelector('input[name="attendance"]:checked').value;
-        const count = status === 'attending' ? els.guestCount.value : '0';
-        const blessing = els.guestBlessing.value.trim();
-        const payload = { name, status, count, blessing };
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
-        renderRsvp(payload);
-        showToast('RSVP recorded');
-      });
-
-      els.editRsvpBtn.addEventListener('click', () => {
-        els.rsvpConfirmationCard.classList.add('hidden');
-        els.rsvpForm.classList.remove('hidden');
-      });
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-    })();
-  </script>
-</body>
-</html>
+                  class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-champagne-300/85 text-sm text-ink-900 focus:outline-none focus:ring-2 focus:ring-champagne-40
