@@ -126,7 +126,7 @@
 <body class="ivory-paper min-h-screen flex flex-col selection:bg-champagne-300/40 selection:text-burgundy-700">
 
   <!-- Audio Element for the Full Song -->
-  <audio id="weddingSong" src="./song.mp3" loop preload="auto"></audio>
+  <audio id="weddingSong" src="./song.mp3" loop preload="metadata" playsinline></audio>
 
   <!-- Welcome Cover Screen -->
   <div
@@ -428,7 +428,7 @@
         whatsappPhone: '',
       };
 
-      const STORAGE_KEY = 'ka_wedding_rsvp_v5';
+      const STORAGE_KEY = 'ka_wedding_rsvp_v6';
 
       const els = {
         audio: document.getElementById('weddingSong'),
@@ -465,7 +465,7 @@
         setTimeout(() => {
           els.toastBanner.classList.add('hidden');
           els.toastBanner.classList.remove('flex');
-        }, 2800);
+        }, 3000);
       }
 
       function syncMusicUI(active) {
@@ -477,13 +477,25 @@
         els.floatingMusicLabel.textContent = active ? 'Pause Song' : 'A Thousand Years';
       }
 
+      els.audio.addEventListener('playing', () => syncMusicUI(true));
+      els.audio.addEventListener('pause', () => syncMusicUI(false));
+      els.audio.addEventListener('error', () => {
+        syncMusicUI(false);
+        showToast('Could not load song.mp3 — check file name & path');
+      });
+
       async function playSong() {
         try {
+          if (els.audio.readyState === 0) {
+            els.audio.load();
+          }
+          els.audio.volume = 0.85;
           await els.audio.play();
           syncMusicUI(true);
           return true;
-        } catch (_) {
+        } catch (err) {
           syncMusicUI(false);
+          showToast('Tap the music button at bottom-left to play');
           return false;
         }
       }
