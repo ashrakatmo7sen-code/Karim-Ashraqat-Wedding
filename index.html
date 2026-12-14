@@ -162,6 +162,29 @@
     </div>
   </div>
 
+  <!-- Photo Lightbox Modal (Opens when tapping any photo) -->
+  <div
+    id="photoModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/85 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button
+      id="closePhotoModal"
+      type="button"
+      aria-label="Close photo"
+      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-50/90 text-burgundy-700 font-bold text-xl flex items-center justify-center shadow-lg cursor-pointer"
+    >
+      &times;
+    </button>
+    <img
+      id="modalImage"
+      src=""
+      alt="Karim and Ashraqat"
+      class="max-h-[85vh] max-w-[92vw] rounded-2xl border-2 border-champagne-400/80 shadow-2xl object-contain"
+    />
+  </div>
+
   <!-- Floating Music Control (Bottom-Left) -->
   <div class="fixed bottom-4 left-4 z-40 flex items-center gap-2.5">
     <button
@@ -231,6 +254,17 @@
             we invite you to join us as we begin our forever together under the winter stars.✨♥️
           </p>
         </div>
+
+        <!-- Photo Gallery Section (Automatically hides missing photos) -->
+        <section id="gallerySection" aria-label="Our Moments" class="max-w-2xl mx-auto mb-10 hidden">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-champagne-600 font-semibold mb-1">
+            Captured Memories
+          </p>
+          <h3 class="font-display italic text-2xl sm:text-3xl text-burgundy-700 mb-5">
+            Our Moments
+          </h3>
+          <div id="photoGrid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+        </section>
 
         <!-- Date & Venue -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left mb-10">
@@ -428,12 +462,25 @@
         whatsappPhone: '',
       };
 
-      const STORAGE_KEY = 'ka_wedding_rsvp_v6';
+      // أسماء ملفات الصور في نفس المجلد مع index.html
+      const GALLERY_PHOTOS = [
+        './photo1.jpg',
+        './photo2.jpg',
+        './photo3.jpg',
+        './photo4.jpg',
+      ];
+
+      const STORAGE_KEY = 'ka_wedding_rsvp_v7';
 
       const els = {
         audio: document.getElementById('weddingSong'),
         introScreen: document.getElementById('introScreen'),
         openInvitationBtn: document.getElementById('openInvitationBtn'),
+        gallerySection: document.getElementById('gallerySection'),
+        photoGrid: document.getElementById('photoGrid'),
+        photoModal: document.getElementById('photoModal'),
+        modalImage: document.getElementById('modalImage'),
+        closePhotoModal: document.getElementById('closePhotoModal'),
         floatingMusicBtn: document.getElementById('floatingMusicBtn'),
         musicNoteIcon: document.getElementById('musicNoteIcon'),
         musicWaveBars: document.getElementById('musicWaveBars'),
@@ -468,6 +515,61 @@
         }, 3000);
       }
 
+      // Build Photo Gallery (Shows only uploaded photos cleanly)
+      function initGallery() {
+        let loadedCount = 0;
+        GALLERY_PHOTOS.forEach((src, index) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-champagne-400/60 bg-ivory-100 shadow-soft cursor-pointer hidden';
+          card.setAttribute('aria-label', `View photo ${index + 1}`);
+
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `Karim & Ashraqat — Photo ${index + 1}`;
+          img.loading = 'lazy';
+          img.className = 'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105';
+
+          img.addEventListener('load', () => {
+            loadedCount += 1;
+            card.classList.remove('hidden');
+            els.gallerySection.classList.remove('hidden');
+            if (loadedCount === 1) {
+              els.photoGrid.classList.remove('grid-cols-2');
+              els.photoGrid.classList.add('grid-cols-1', 'max-w-sm', 'mx-auto');
+            } else {
+              els.photoGrid.classList.remove('grid-cols-1', 'max-w-sm', 'mx-auto');
+              els.photoGrid.classList.add('grid-cols-2');
+            }
+          });
+
+          img.addEventListener('error', () => {
+            card.remove();
+          });
+
+          card.addEventListener('click', () => {
+            els.modalImage.src = src;
+            els.photoModal.classList.remove('hidden');
+            els.photoModal.classList.add('flex');
+          });
+
+          card.appendChild(img);
+          els.photoGrid.appendChild(card);
+        });
+
+        els.closePhotoModal.addEventListener('click', () => {
+          els.photoModal.classList.add('hidden');
+          els.photoModal.classList.remove('flex');
+        });
+
+        els.photoModal.addEventListener('click', (e) => {
+          if (e.target === els.photoModal) {
+            els.photoModal.classList.add('hidden');
+            els.photoModal.classList.remove('flex');
+          }
+        });
+      }
+
       function syncMusicUI(active) {
         els.musicNoteIcon.classList.toggle('hidden', active);
         els.musicWaveBars.classList.toggle('hidden', !active);
@@ -479,10 +581,6 @@
 
       els.audio.addEventListener('playing', () => syncMusicUI(true));
       els.audio.addEventListener('pause', () => syncMusicUI(false));
-      els.audio.addEventListener('error', () => {
-        syncMusicUI(false);
-        showToast('Could not load song.mp3 — check file name & path');
-      });
 
       async function playSong() {
         try {
@@ -493,9 +591,8 @@
           await els.audio.play();
           syncMusicUI(true);
           return true;
-        } catch (err) {
+        } catch (_) {
           syncMusicUI(false);
-          showToast('Tap the music button at bottom-left to play');
           return false;
         }
       }
@@ -620,6 +717,7 @@
         els.rsvpForm.classList.remove('hidden');
       });
 
+      initGallery();
       updateCountdown();
       setInterval(updateCountdown, 1000);
     })();
