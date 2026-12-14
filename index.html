@@ -421,7 +421,7 @@
 
             <div>
               <label for="guestBlessing" class="block text-xs font-semibold uppercase tracking-wider text-ink-900 mb-1.5">
-                Wishes
+                A Wish for Our Forever ♥️
               </label>
               <textarea
                 id="guestBlessing"
@@ -479,7 +479,7 @@
       };
 
       const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.PNG'];
-      const STORAGE_KEY = 'ka_wedding_rsvp_v10';
+      const STORAGE_KEY = 'ka_wedding_rsvp_v11';
 
       const els = {
         audio: document.getElementById('weddingSong'),
@@ -672,7 +672,7 @@
           `Wedding RSVP — ${WEDDING.couple}`,
           `Name: ${data.name}`,
           `Status: ${data.status === 'attending' ? `Attending (${gText})` : 'Declined'}`,
-          data.blessing ? `Wishes: "${data.blessing}"` : ''
+          data.blessing ? `A Wish for Our Forever ♥️: "${data.blessing}"` : ''
         ].filter(Boolean).join('\n');
 
         const phone = WEDDING.whatsappPhone.replace(/\D/g, '');
