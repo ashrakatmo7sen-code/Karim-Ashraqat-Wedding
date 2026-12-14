@@ -162,7 +162,7 @@
     </div>
   </div>
 
-  <!-- Photo Lightbox Modal (Opens when tapping any photo) -->
+  <!-- Photo Lightbox Modal -->
   <div
     id="photoModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/85 backdrop-blur-sm p-4"
@@ -255,8 +255,8 @@
           </p>
         </div>
 
-        <!-- Photo Gallery Section (Automatically hides missing photos) -->
-        <section id="gallerySection" aria-label="Our Moments" class="max-w-2xl mx-auto mb-10 hidden">
+        <!-- Photo Gallery Section -->
+        <section id="gallerySection" aria-label="Our Moments" class="max-w-2xl mx-auto mb-10">
           <p class="text-[11px] uppercase tracking-[0.26em] text-champagne-600 font-semibold mb-1">
             Captured Memories
           </p>
@@ -470,7 +470,7 @@
         './photo4.jpg',
       ];
 
-      const STORAGE_KEY = 'ka_wedding_rsvp_v7';
+      const STORAGE_KEY = 'ka_wedding_rsvp_v8';
 
       const els = {
         audio: document.getElementById('weddingSong'),
@@ -515,44 +515,33 @@
         }, 3000);
       }
 
-      // Build Photo Gallery (Shows only uploaded photos cleanly)
       function initGallery() {
-        let loadedCount = 0;
         GALLERY_PHOTOS.forEach((src, index) => {
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-champagne-400/60 bg-ivory-100 shadow-soft cursor-pointer hidden';
-          card.setAttribute('aria-label', `View photo ${index + 1}`);
+          const fileLabel = src.replace(/^\.\//, '');
+          const card = document.createElement('div');
+          card.className = 'group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-champagne-400/60 bg-ivory-100 shadow-soft flex items-center justify-center p-3 text-center';
+
+          const placeholder = document.createElement('div');
+          placeholder.className = 'text-xs text-ink-500 space-y-1';
+          placeholder.innerHTML = `<p class="font-semibold text-burgundy-700">Photo ${index + 1}</p><p class="text-[11px]">Upload <span class="font-mono">${fileLabel}</span></p>`;
 
           const img = document.createElement('img');
           img.src = src;
           img.alt = `Karim & Ashraqat — Photo ${index + 1}`;
-          img.loading = 'lazy';
-          img.className = 'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105';
+          img.className = 'hidden h-full w-full object-cover cursor-pointer transition-transform duration-500 group-hover:scale-105';
 
           img.addEventListener('load', () => {
-            loadedCount += 1;
-            card.classList.remove('hidden');
-            els.gallerySection.classList.remove('hidden');
-            if (loadedCount === 1) {
-              els.photoGrid.classList.remove('grid-cols-2');
-              els.photoGrid.classList.add('grid-cols-1', 'max-w-sm', 'mx-auto');
-            } else {
-              els.photoGrid.classList.remove('grid-cols-1', 'max-w-sm', 'mx-auto');
-              els.photoGrid.classList.add('grid-cols-2');
-            }
+            placeholder.remove();
+            img.classList.remove('hidden');
           });
 
-          img.addEventListener('error', () => {
-            card.remove();
-          });
-
-          card.addEventListener('click', () => {
+          img.addEventListener('click', () => {
             els.modalImage.src = src;
             els.photoModal.classList.remove('hidden');
             els.photoModal.classList.add('flex');
           });
 
+          card.appendChild(placeholder);
           card.appendChild(img);
           els.photoGrid.appendChild(card);
         });
