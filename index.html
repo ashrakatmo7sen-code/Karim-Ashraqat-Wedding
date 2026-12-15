@@ -92,7 +92,6 @@
       );
     }
 
-    /* Ultra-Sheer Glass Panel so Couple Photo Shines Clearly */
     .frosted-glass-panel {
       background: linear-gradient(
         145deg,
@@ -483,6 +482,7 @@
             <p id="rsvpError" class="hidden text-xs text-terracotta-500 font-semibold"></p>
 
             <button
+              id="rsvpSubmitBtn"
               type="submit"
               class="w-full py-3 px-6 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-ivory-50 text-sm font-semibold tracking-wide shadow-sm transition cursor-pointer"
             >
@@ -490,24 +490,33 @@
             </button>
           </form>
 
-          <div id="rsvpConfirmationCard" class="hidden mt-4 p-4 rounded-2xl bg-ivory-50 border border-champagne-400/75 space-y-3">
+          <div id="rsvpConfirmationCard" class="hidden mt-4 p-4 rounded-2xl bg-ivory-50 border border-champagne-400/75 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-burgundy-700">Response Recorded</span>
+              <span class="text-sm font-bold text-burgundy-700">Published to Everyone</span>
               <button id="editRsvpBtn" type="button" class="text-xs font-semibold text-champagne-600 underline cursor-pointer">
                 Edit
               </button>
             </div>
             <p id="rsvpSummaryText" class="text-xs sm:text-sm text-ink-700"></p>
-            <a
-              id="whatsappShareRsvpBtn"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-[#1F7A4C] hover:bg-[#18613C] text-white text-xs sm:text-sm font-semibold transition"
-            >
-              Send via WhatsApp
-            </a>
           </div>
+        </section>
+
+        <!-- Shared Wishes & Messages Wall Visible to Everyone Opening the Link -->
+        <section id="wishesWallSection" aria-labelledby="wishesWallHeading" class="max-w-lg mx-auto mt-8 text-left bg-ivory-100/85 rounded-2xl p-5 sm:p-7 border border-champagne-300/65 shadow-soft">
+          <div class="text-center mb-5">
+            <p class="text-[10px] uppercase tracking-[0.28em] text-champagne-600 font-semibold mb-1">
+              &#10022; Guestbook &#10022;
+            </p>
+            <h3 id="wishesWallHeading" class="font-display italic text-2xl sm:text-3xl font-bold text-burgundy-700">
+              Wishes &amp; Messages
+            </h3>
+            <p id="syncStatusNote" class="text-[11px] text-ink-500 mt-1"></p>
+          </div>
+
+          <div id="wishesWallList" class="space-y-3"></div>
+          <p id="wishesEmptyState" class="text-center text-xs sm:text-sm font-display italic text-ink-500 py-3">
+            No messages yet — be the first to leave a blessing for Karim &amp; Ashraqat.
+          </p>
         </section>
 
       </div>
@@ -524,11 +533,12 @@
         venue: 'La Donna Hall, Dar El Markabat, Salah Salem, Cairo',
         mapsUrl: 'https://maps.app.goo.gl/9xtCvpxbKAYVBnqr6?g_st=ac',
         songUrl: './song.mp3',
-        whatsappPhone: '',
+        firebaseDatabaseUrl: 'https://karim-ashrakat-wedding-default-rtdb.firebaseio.com',
+        firebasePath: 'ka_wedding_2026_wishes',
       };
 
       const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.PNG'];
-      const STORAGE_KEY = 'ka_wedding_rsvp_v17';
+      const WISHES_STORAGE_KEY = 'ka_wedding_wishes_v20';
 
       const els = {
         audio: document.getElementById('weddingSong'),
@@ -550,6 +560,7 @@
         cdSeconds: document.getElementById('cdSeconds'),
         countdownStatus: document.getElementById('countdownStatus'),
         rsvpForm: document.getElementById('rsvpForm'),
+        rsvpSubmitBtn: document.getElementById('rsvpSubmitBtn'),
         guestName: document.getElementById('guestName'),
         guestCount: document.getElementById('guestCount'),
         guestCountWrapper: document.getElementById('guestCountWrapper'),
@@ -558,10 +569,28 @@
         rsvpConfirmationCard: document.getElementById('rsvpConfirmationCard'),
         rsvpSummaryText: document.getElementById('rsvpSummaryText'),
         editRsvpBtn: document.getElementById('editRsvpBtn'),
-        whatsappShareRsvpBtn: document.getElementById('whatsappShareRsvpBtn'),
+        wishesWallList: document.getElementById('wishesWallList'),
+        wishesEmptyState: document.getElementById('wishesEmptyState'),
+        syncStatusNote: document.getElementById('syncStatusNote'),
         toastBanner: document.getElementById('toastBanner'),
         toastMessage: document.getElementById('toastMessage'),
       };
+
+      let activeEditingId = null;
+
+      function hasCloudConfigured() {
+        return Boolean(
+          WEDDING.firebaseDatabaseUrl &&
+          WEDDING.firebaseDatabaseUrl.startsWith('https://')
+        );
+      }
+
+      function getCloudEndpoint(id) {
+        const base = WEDDING.firebaseDatabaseUrl.replace(/\/+$/, '');
+        return id
+          ? `${base}/${WEDDING.firebasePath}/${encodeURIComponent(id)}.json`
+          : `${base}/${WEDDING.firebasePath}.json`;
+      }
 
       function showToast(msg) {
         els.toastMessage.textContent = msg;
@@ -723,35 +752,124 @@
         });
       });
 
-      function renderRsvp(data) {
+      function loadLocalWishes() {
+        try {
+          const raw = localStorage.getItem(WISHES_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveLocalWishes(list) {
+        try {
+          localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
+
+      function renderWishesWall(wishes) {
+        els.wishesWallList.innerHTML = '';
+
+        if (!wishes || !wishes.length) {
+          els.wishesEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.wishesEmptyState.classList.add('hidden');
+
+        wishes.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-ivory-50 border border-champagne-300/75 space-y-1.5 shadow-soft';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2 flex-wrap';
+
+          const author = document.createElement('span');
+          author.className = 'font-display text-lg font-bold text-burgundy-700';
+          author.textContent = item.name;
+
+          const badge = document.createElement('span');
+          const gText = item.count === '1' ? '1 Guest' : `${item.count} Guests`;
+          badge.className = item.status === 'attending'
+            ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-burgundy-600/10 text-burgundy-700 border border-burgundy-600/20'
+            : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-terracotta-400/15 text-terracotta-500 border border-terracotta-400/30';
+          badge.textContent = item.status === 'attending' ? `Attending • ${gText}` : 'Unable to Attend';
+
+          header.appendChild(author);
+          header.appendChild(badge);
+          card.appendChild(header);
+
+          if (item.blessing) {
+            const msgEl = document.createElement('p');
+            msgEl.className = 'font-display italic text-base sm:text-lg text-ink-900 leading-relaxed';
+            msgEl.textContent = `“${item.blessing}”`;
+            card.appendChild(msgEl);
+          }
+
+          els.wishesWallList.appendChild(card);
+        });
+      }
+
+      async function fetchSharedWishes() {
+        const local = loadLocalWishes();
+        renderWishesWall(local);
+
+        if (!hasCloudConfigured()) {
+          els.syncStatusNote.textContent = 'Cloud sync disabled';
+          return;
+        }
+
+        try {
+          const res = await fetch(getCloudEndpoint(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('Network response not ok');
+          const data = await res.json();
+
+          let cloudList = [];
+          if (data && typeof data === 'object') {
+            cloudList = Object.entries(data)
+              .map(([key, val]) => ({
+                id: val && val.id ? String(val.id) : key,
+                name: (val && val.name) || 'Guest',
+                status: (val && val.status) || 'attending',
+                count: String((val && val.count) || '1'),
+                blessing: (val && val.blessing) || '',
+                createdAt: Number((val && val.createdAt) || 0),
+              }))
+              .sort((a, b) => b.createdAt - a.createdAt);
+          }
+
+          saveLocalWishes(cloudList);
+          renderWishesWall(cloudList);
+          els.syncStatusNote.textContent = 'Live across everyone opening this link';
+        } catch (_) {
+          els.syncStatusNote.textContent = 'Check Firebase database rules if messages do not sync';
+        }
+      }
+
+      async function saveWishToCloud(entry) {
+        if (!hasCloudConfigured()) return false;
+        const res = await fetch(getCloudEndpoint(entry.id), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(entry),
+        });
+        if (!res.ok) throw new Error('Failed to save to cloud');
+        return true;
+      }
+
+      function showConfirmationSummary(data) {
         const gText = data.count === '1' ? '1 guest' : `${data.count} guests`;
         els.rsvpSummaryText.textContent =
           data.status === 'attending'
             ? `${data.name} — Attending (${gText})${data.blessing ? ` • "${data.blessing}"` : ''}`
             : `${data.name} — Unable to attend${data.blessing ? ` • "${data.blessing}"` : ''}`;
 
-        const msg = [
-          `Wedding RSVP — ${WEDDING.couple}`,
-          `Name: ${data.name}`,
-          `Status: ${data.status === 'attending' ? `Attending (${gText})` : 'Declined'}`,
-          data.blessing ? `A Wish for Our Forever ♥️: "${data.blessing}"` : ''
-        ].filter(Boolean).join('\n');
-
-        const phone = WEDDING.whatsappPhone.replace(/\D/g, '');
-        els.whatsappShareRsvpBtn.href = phone
-          ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-
         els.rsvpForm.classList.add('hidden');
         els.rsvpConfirmationCard.classList.remove('hidden');
       }
 
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) renderRsvp(JSON.parse(saved));
-      } catch (_) {}
-
-      els.rsvpForm.addEventListener('submit', (e) => {
+      els.rsvpForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = els.guestName.value.trim();
         if (!name) {
@@ -760,20 +878,74 @@
           return;
         }
         els.rsvpError.classList.add('hidden');
+
         const status = document.querySelector('input[name="attendance"]:checked').value;
         const count = status === 'attending' ? els.guestCount.value : '0';
         const blessing = els.guestBlessing.value.trim();
-        const payload = { name, status, count, blessing };
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
-        renderRsvp(payload);
-        showToast('RSVP recorded');
+
+        const entryId = activeEditingId || `wish_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const entry = {
+          id: entryId,
+          name,
+          status,
+          count,
+          blessing,
+          createdAt: Date.now(),
+        };
+
+        els.rsvpSubmitBtn.disabled = true;
+
+        try {
+          if (hasCloudConfigured()) {
+            await saveWishToCloud(entry);
+            await fetchSharedWishes();
+            showToast('Published for everyone');
+          } else {
+            const wishes = loadLocalWishes();
+            const idx = wishes.findIndex((w) => w.id === entry.id);
+            if (idx !== -1) wishes[idx] = entry;
+            else wishes.unshift(entry);
+            saveLocalWishes(wishes);
+            renderWishesWall(wishes);
+            showToast('Saved locally');
+          }
+
+          activeEditingId = null;
+          showConfirmationSummary(entry);
+        } catch (_) {
+          const wishes = loadLocalWishes();
+          wishes.unshift(entry);
+          saveLocalWishes(wishes);
+          renderWishesWall(wishes);
+          showToast('Saved locally — check Firebase rules');
+          showConfirmationSummary(entry);
+        } finally {
+          els.rsvpSubmitBtn.disabled = false;
+        }
       });
 
       els.editRsvpBtn.addEventListener('click', () => {
+        const wishes = loadLocalWishes();
+        if (wishes.length) {
+          const latest = wishes[0];
+          activeEditingId = latest.id;
+          els.guestName.value = latest.name;
+          els.guestBlessing.value = latest.blessing || '';
+          const radio = document.querySelector(`input[name="attendance"][value="${latest.status}"]`);
+          if (radio) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event('change'));
+          }
+          if (latest.status === 'attending' && latest.count) {
+            els.guestCount.value = latest.count;
+          }
+        }
         els.rsvpConfirmationCard.classList.add('hidden');
         els.rsvpForm.classList.remove('hidden');
       });
 
+      fetchSharedWishes();
+      setInterval(fetchSharedWishes, 15000);
       updateCountdown();
       setInterval(updateCountdown, 1000);
     })();
